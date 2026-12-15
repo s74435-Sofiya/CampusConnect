@@ -1,0 +1,31 @@
+
+package com.example.campusconnect.partE
+
+import android.app.Dialog
+import android.os.Bundle
+import androidx.fragment.app.DialogFragment
+import androidx.core.os.bundleOf
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+
+class ConfirmDialogFragment : DialogFragment() {
+
+    override fun onCreateDialog(
+        savedInstanceState: Bundle?
+    ): Dialog {
+
+        return MaterialAlertDialogBuilder(requireContext())
+            .setTitle("Submit lab report?")
+            .setMessage(
+                "You cannot edit it after submitting."
+            )
+            .setNegativeButton("Not yet", null)
+            .setPositiveButton("Submit") { _, _ ->
+
+                parentFragmentManager.setFragmentResult(
+                    "confirm_request",
+                    bundleOf("answer" to true)
+                )
+            }
+            .create()
+    }
+}
